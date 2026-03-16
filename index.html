@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Login Form</title>
+
+<style>
+
+/* Body background */
+body{
+    background-image: url("Background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+}
+
+/* Container for the login form and logo */
+.login-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* Logo styling */
+.logo {
+    width: 710px;
+    height: auto;
+    margin-bottom: -135px; 
+    margin-left: auto;
+    margin-right: auto;
+    filter: drop-shadow(0 0 15px rgb(255, 136, 0));
+}
+
+/* User Form */
+form{
+background: #111; 
+padding: 100px; 
+border-radius: 20px;
+border: 3px solid #8A6A00; 
+box-shadow: 0 0 20px #C9A227;
+width: 300px;
+}
+
+/* Labels */
+label{
+    color: #f3c734;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="password"]{
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid gold;
+    background: #000;
+    color: gold;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+/* Input focus glow */
+input[type="text"]:focus,
+input[type="password"]:focus{
+    box-shadow: 0 0 8px gold;
+}
+
+/* Checkbox */
+#remember{
+    margin-right: 3px;
+}
+
+label[for="remember"]{
+    display: inline;
+}
+
+/* Buttons */
+button{
+    padding: 8px 15px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid gold;
+    background: gold;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Button hover */
+button:hover{
+    background: black;
+    color: gold;
+    box-shadow: 0 0 10px gold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- Logo -->
+    <h1>
+        <img src="Logo.png" alt="Logo" class="logo">
+    </h1>
+
+    <!-- Login Form -->
+    <form onsubmit="checkLogin(); return false;">
+
+        <label for="Username">Username:</label><br>
+        <input type="text" id="Username" name="Username" minlength="3" maxlength="10"><br><br>
+
+        <label for="Password">Password:</label><br>
+        <input type="password" id="Password" name="Password" minlength="3" maxlength="10"><br><br>
+
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Remember Me</label><br><br>
+
+        <p id="error-message" style="color:red; display:none;">
+            Invalid Username or Password
+        </p>
+
+        <button type="submit">Login</button>
+        <button type="button" onclick="clearForm()">Clear</button>
+
+    </form>
+
+</div>
+
+<script>
+
+// Correct login credentials
+var correctUsername = "Admin";
+var correctPassword = "1234";
+
+function checkLogin(){
+
+    var username = document.getElementById("Username").value;
+    var password = document.getElementById("Password").value;
+
+    if(username === correctUsername && password === correctPassword){
+        alert("Login successful!");
+        window.location.href = "Aboutme.Html";
+    }
+    else{
+        document.getElementById("error-message").style.display = "block";
+    }
+
+}
+
+function clearForm(){
+    document.getElementById("Username").value = "";
+    document.getElementById("Password").value = "";
+    document.getElementById("error-message").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
